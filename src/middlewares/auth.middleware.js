@@ -14,6 +14,7 @@ export const verifyJWT = asyncHandler(async (req, res, next) => {
   }
 
   try {
+    const startMs = Date.now();
     const decodedToken = jwt.verify(token, process.env.ACCESS_TOKEN_SECRET);
     const user = await User.findById(decodedToken?._id).select(
       "-password -emailVerificationToken -emailVerificationExpiry -refreshToken"
@@ -21,6 +22,10 @@ export const verifyJWT = asyncHandler(async (req, res, next) => {
 
     if (!user) {
       throw new ApiError(401, "Invalid Access Token");
+    }
+
+    if (process.env.NODE_ENV !== "production") {
+      console.info(`[perf] verifyJWT DB lookup: ${Date.now() - startMs}ms`);
     }
 
     req.user = user;

@@ -82,8 +82,8 @@ router.get("/all", verifyJWT, isAdmin, getAllBorrowRequests);
 router.patch("/borrow/:id/approve", verifyJWT, isAdmin, approveBorrowRequest);
 router.patch("/:id/return/approve", verifyJWT, isAdmin, approveReturn);
 router.patch("/borrow/:id/return/direct", verifyJWT,isAdmin,approveReturnDirect);
-router.patch("/borrow/:id/decline", declineBorrowRequest);
-router.patch("/borrow/:id/hold", holdBorrowRequest);
+router.patch("/borrow/:id/decline", verifyJWT, isAdmin, declineBorrowRequest);
+router.patch("/borrow/:id/hold", verifyJWT, isAdmin, holdBorrowRequest);
 router.delete("/borrow/:id", verifyJWT, isAdmin, deleteBorrowRequest);
 router.get("/borrow/expired-approved", verifyJWT,isAdmin, getExpiredApprovedBorrows);
 
